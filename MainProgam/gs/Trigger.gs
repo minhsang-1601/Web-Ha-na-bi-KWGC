@@ -26,6 +26,9 @@ function onEditInstallable(e) {
 
   if (col === COL_UKETSUKE)  handleUketsuke(e, sheet, row);
   if (col === COL_NYUKIN)    handleNyukin(e, sheet, row);
+  if (col > COL_OREIJOU_DATE && col === _findColByHeader(sheet, POST_CHECK_HEADER)) {
+    handlePostEvent(e, sheet, row);   // PostEvent.gs
+  }
 }
 
 // ─── I列: 受付完了 → 請求書送信 ────────────────────────────────────────────────
@@ -253,7 +256,8 @@ function _logAudit(e) {
     const col = e.range.getColumn();
     const single = e.range.getNumRows() * e.range.getNumColumns() === 1;
     if (single && editedSheet.getName() === DEFAULT_SHEET_NAME2 &&
-        (col === COL_UKETSUKE || col === COL_NYUKIN)) {
+        (col === COL_UKETSUKE || col === COL_NYUKIN ||
+         (col > COL_OREIJOU_DATE && col === _findColByHeader(editedSheet, POST_CHECK_HEADER)))) {
       return;
     }
 

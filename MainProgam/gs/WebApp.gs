@@ -371,6 +371,7 @@ function onOpen() {
       .addItem('プロジェクト初期化',      'initProject')
       .addItem('Info シート作成',         'setupInfoSheet')
       .addItem('トリガー再登録',          'registerTriggers')
+      .addItem('終了後お礼 列追加（1回のみ）', 'addPostEventColumns')
     )
     .addSeparator()
     .addItem('メールテンプレ保存',       'setupAllMailTemplates')

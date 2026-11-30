@@ -4,6 +4,11 @@ const _t = v => String(v || '').trim(); // TRIM ヘルパー
 
 /** 手作業シートのヘッダーをリセット（古いシートの列を削除） */
 function resetTesagyouSheetHeaders() {
+  // ⚠️ 廃止: 末尾の列（入金日・メモ・終了後お礼 等）を削除してしまうため実行不可。
+  //    ヘッダー修正は repairTesagyouNow() を使うこと（A〜M のみ書き換え）。
+  try { SpreadsheetApp.getUi().alert('⚠️ この機能は廃止されました（手作業シートの追加列が削除されるため）。'); } catch (_) {}
+  console.warn('resetTesagyouSheetHeaders は廃止されました。');
+  return;
   const ss = getDataSpreadsheet();
   const sheet = ss.getSheetByName(DEFAULT_SHEET_NAME2);
   if (!sheet) return;
@@ -133,6 +138,9 @@ function appendToTesagyouSheet(receptNo, sheetName2, data) {
   sheet.getRange(newRow, COL_NYUKIN).insertCheckboxes();
 
   // L: お礼状送信日時 は空（トリガーが自動設定）
+
+  // 終了後お礼送付 checkbox（列が追加済みの場合のみ・ヘッダー名で検索）
+  try { _addPostEventCheckboxToRow(sheet, newRow); } catch (e) { console.warn('終了後お礼 checkbox 付与失敗:', e.message); }
 }
 
 /**

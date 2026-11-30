@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Shippori Mincho", "Yu Mincho", serif;
+    font-size: 11.5pt;
+    color: #000;
+    padding: 20mm 22mm;
+    width: 210mm;
+    line-height: 1.9;
+  }
+  .right   { text-align: right; }
+  .doc-head { margin-bottom: 8mm; }
+  .addressee { font-size: 12pt; margin-bottom: 6mm; }
+  .sender  { text-align: right; margin-bottom: 12mm; }
+  .sender .seal-omit { font-size: 10.5pt; }
+  .subject { text-align: center; font-size: 14pt; font-weight: bold; margin-bottom: 8mm; }
+  .body p  { text-indent: 1em; text-align: justify; }
+  .keigu   { text-align: right; margin-top: 2mm; }
+</style>
+</head>
+<body>
+
+<div class="doc-head right">
+  {{post_doc_no}}<br>
+  {{post_issue_date}}
+</div>
+
+<div class="addressee">
+  {{company_name}}<br>
+  {{rep_position}}　{{rep_name}}　様
+</div>
+
+<div class="sender">
+  {{org_name}}<br>
+  {{org_rep}}<br>
+  <span class="seal-omit">（公印省略）</span>
+</div>
+
+<div class="subject">{{event_name}}へのご協力について（お礼）</div>
+
+<div class="body">
+  <p>拝啓　時下ますますご清栄のこととお慶び申しあげます。</p>
+  <p>日ごろ、本実行委員会の事業に関しましては、格別のご理解ご協力を賜り厚くお礼申しあげます。</p>
+  <p>さて、{{event_date}}に開催いたしました{{event_name}}におきましては、前回を上回る{{visitor_count}}の来場者があり、成功裏に終えることができました。これもひとえに貴社をはじめ協賛者各位の絶大なるご支援ご協力の賜物と衷心から感謝申しあげる次第でございます。</p>
+  <p>本大会を通じ、市民の皆さまが集い歓喜の場が創出されたことや、主管した川口商工会議所青年部所属の若手経営者の団結と協力の醸成が図られたこと、そして地域の飲食業の方々を中心に大変大きな経済効果が得られたと考えております。</p>
+  <p>今回の開催に際し、行き届かない点が多々あったと存じますが、皆さまのご意見を真摯に拝聴し、次回開催へ向け努力をしてまいりますので、一層のご支援ご協力を賜りますようお願い申しあげます。</p>
+  <p>末筆ながら、貴社のますますのご発展をご祈念申しあげ、書面をもってお礼のごあいさつとさせていただきます。</p>
+  <div class="keigu">敬具</div>
+</div>
+
+</body>
+</html>

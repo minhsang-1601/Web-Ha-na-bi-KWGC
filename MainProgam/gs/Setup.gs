@@ -49,6 +49,11 @@ function setupInfoSheet() {
     ['KUBUN_BCDE_START', '2026-06-01T00:00:00',                O, 'B〜E 区分 申込み受付開始日時'],
     ['KUBUN_BCDE_END',   '2026-09-04T23:59:59',                O, 'B〜E 区分 申込み受付終了日時'],
     ['SHOW_PERIOD',      'ON',                                 O, '申込み期間ボックスの表示（ON＝表示／OFF＝非表示）'],
+    // ─── イベント終了後お礼状 ────────────────────────────────────────────────────
+    ['EVENT_DATE',       '',                                   O, 'イベント開催日（終了後お礼状に表示）例: １１月１４日（土）'],
+    ['VISITOR_COUNT',    '',                                   O, '来場者数（終了後お礼状に表示）例: 約８万人'],
+    ['POST_DOC_NO',      '',                                   O, '終了後お礼状の文書番号 例: 川花火委発第１８号'],
+    ['POST_ISSUE_DATE',  '',                                   '', '終了後お礼状の日付 例: 令和８年１１月吉日（空欄なら送信月で自動）'],
   ];
 
   sheet.getRange(1, 1, rows.length, 4).setValues(rows);
@@ -102,6 +107,7 @@ function setupAllMailTemplates() {
   setupReceiptOnlyTemplate();
   setupSaInvoiceTemplate();
   setupOreijouTemplate();
+  setupPostOreijouTemplate();
   SpreadsheetApp.getUi().alert('✅ 全メールテンプレートを保存しました。');
 }
 
