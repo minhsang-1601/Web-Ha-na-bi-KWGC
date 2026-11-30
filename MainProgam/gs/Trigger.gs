@@ -43,9 +43,9 @@ function handleUketsuke(e, sheet, row) {
     const hasDownstream = nyukin || oreijouDate || invDate;
     if (hasDownstream) {
       const detail = [
-        oreijouDate ? `　お礼状送信日時（L）：${formatTs(oreijouDate)}` : null,
-        nyukin      ? `　入金完了（K）：チェック済み`                    : null,
-        invDate     ? `　請求書送信日時（J）：${formatTs(invDate)}`      : null,
+        oreijouDate ? `　お礼状送信日時：${formatTs(oreijouDate)}` : null,
+        nyukin      ? `　入金完了：チェック済み`                    : null,
+        invDate     ? `　請求書送信日時：${formatTs(invDate)}`      : null,
       ].filter(Boolean).join('\n');
       const res = SpreadsheetApp.getUi().alert(
         '⚠️ チェックを外しますか？',
@@ -133,7 +133,7 @@ function handleNyukin(e, sheet, row) {
   if (e.range.getValue() === false) {
     // K を外す → L を自動クリア（値がある場合は確認）
     if (oreijouDate) {
-      const detail = `　お礼状送信日時（L）：${formatTs(oreijouDate)}`;
+      const detail = `　お礼状送信日時：${formatTs(oreijouDate)}`;
       const res = SpreadsheetApp.getUi().alert(
         '⚠️ チェックを外しますか？',
         `以下の値が自動でクリアされます。\n\n${detail}\n\nよろしいですか？`,

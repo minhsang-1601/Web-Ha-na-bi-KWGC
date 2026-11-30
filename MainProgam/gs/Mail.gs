@@ -224,7 +224,7 @@ function sendOreijouEmail(data, receptNo) {
   const officeEmail3 = getOfficeEmail();
   const mailOptions = { to: data.email, subject, htmlBody: body };
   if (_validEmail(officeEmail3)) { mailOptions.cc = officeEmail3; mailOptions.replyTo = officeEmail3; }
-  if (pdf) mailOptions.attachments = [pdf.setName(`お礼状_${data.company_name || ''}.pdf`)];
+  if (pdf) mailOptions.attachments = [pdf.setName(`協賛企業決定通知書_${data.company_name || ''}.pdf`)];
   MailApp.sendEmail(mailOptions);
 }
 
