@@ -300,6 +300,9 @@ function addPostEventColumns() {
   // ── フィルターを末尾列まで拡張（既存の絞り込み条件は引き継ぐ） ──
   const filterMsg = _extendTesagyouFilter(sheet, lastHeaderCol);
 
+  // ── 見出し2行の固定を保証（フィルター作り直し等で外れても戻す） ──
+  if (sheet.getFrozenRows() !== 2) sheet.setFrozenRows(2);
+
   _ensurePostEventInfoKeys();
   try {
     _writeCreateLog('addPostEventColumns',
